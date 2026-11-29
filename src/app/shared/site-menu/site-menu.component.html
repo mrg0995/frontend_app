@@ -8,13 +8,7 @@
       <span>Mensajes</span>
       <app-contador-mensajes/>
     </a>
-    <a routerLink="/notificaciones" routerLinkActive="activo" class="icono-link" title="Avisos">
-      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" />
-        <path d="M10 20a2 2 0 0 0 4 0" />
-      </svg>
-      <span>Avisos</span>
-    </a>
+    <app-campana-notificaciones />
 
     <div class="usuario">
       <button type="button" class="avatar-btn" (click)="cambiarDesplegable($event)" [attr.aria-expanded]="desplegable()" aria-label="Menú de usuario">
@@ -60,6 +54,9 @@
 </nav>
 
 <!-- MÓVIL -->
+@if (auth.isLogged()) {
+  <app-campana-notificaciones class="campana-movil" />
+}
 <button type="button" class="hamburguesa" (click)="movil.set(!movil())" [attr.aria-expanded]="movil()" [attr.aria-label]="movil() ? 'Cerrar menú' : 'Abrir menú'">
   @if (movil()) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -97,7 +94,11 @@
       <a routerLink="/perfil">Mi perfil</a>
       <a routerLink="/mis-articulos">Mis artículos</a>
       <a routerLink="/mensajes">Mensajes <app-contador-mensajes /></a>
-      <a routerLink="/notificaciones">Avisos</a>
+      <a routerLink="/notificaciones">Avisos
+        @if (avisos.sinLeer() > 0) {
+          <span class="contador-avisos">{{ avisos.sinLeer() > 99 ? '99+' : avisos.sinLeer() }}</span>
+        }
+      </a>
       @if (auth.isStaff()) {
         <a routerLink="/moderacion">Moderación</a>
       }

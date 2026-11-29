@@ -1,0 +1,17 @@
+.pagina-avisos { max-width: 760px; margin: 1.5rem auto; }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.titulo h1, .titulo p { margin: 0; }
+.lista { padding: 0; overflow: hidden; }
+.aviso {
+  display: flex; gap: 0.75rem; align-items: flex-start; width: 100%; padding: 1rem;
+  border: 0; border-bottom: 1px solid var(--color-border); background: white;
+  text-align: left; color: var(--color-text); cursor: pointer;
+}
+.aviso:last-child { border-bottom: 0; }
+.aviso.sin-leer { background: var(--color-accent-soft); font-weight: 600; }
+.aviso:hover { background: var(--color-hover); }
+.aviso:disabled { cursor: wait; }
+.punto { width: 9px; height: 9px; border-radius: 50%; flex: none; margin-top: 0.45rem; }
+.punto.visible { background: var(--color-primary); }
+.contenido { display: flex; flex-direction: column; gap: 0.25rem; overflow-wrap: anywhere; min-width: 0; }
+.contenido small { color: var(--color-muted); font-weight: 400; }
