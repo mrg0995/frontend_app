@@ -1,6 +1,8 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { NotificacionesService } from '../../core/notificaciones.service';
+import { CampanaNotificaciones } from '../../features/notificaciones/campana-notificaciones/campana-notificaciones';
 import { ContadorMensajes } from '../../features/mensajes/contador-mensajes/contador-mensajes';
 
 /**
@@ -11,12 +13,13 @@ import { ContadorMensajes } from '../../features/mensajes/contador-mensajes/cont
  */
 @Component({
   selector: 'app-site-menu',
-  imports: [RouterLink, RouterLinkActive, ContadorMensajes],
+  imports: [RouterLink, RouterLinkActive, ContadorMensajes, CampanaNotificaciones],
   templateUrl: './site-menu.component.html',
   styleUrl: './site-menu.component.css',
 })
 export class SiteMenuComponent {
   auth = inject(AuthService);
+  avisos = inject(NotificacionesService);
 
   /** Menú del usuario (ordenador): abierto o cerrado */
   desplegable = signal(false);

@@ -182,3 +182,19 @@
     padding: 0.4rem 0.2rem 0.8rem;
   }
 }
+
+
+.campana-movil { display: none; }
+@media (max-width: 760px) {
+  .campana-movil { display: block; margin-left: auto; }
+  .campana-movil + .hamburguesa { margin-left: 0; }
+}
+
+.contador-avisos {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-error);
+  color: #fff;
+  font-size: 0.75rem;
+}
