@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ModeracionService, describirDestino } from '../moderacion.service';
 import { ACCION_LABEL, EstadoReporte, REPORT_TYPE_LABEL, ReporteModeracion } from '../../../core/models';
+import { Subscription } from 'rxjs';
 
 /** /moderacion: reportes pendientes o resueltos (?estado=resuelto) */
 @Component({
@@ -19,6 +20,8 @@ export class PanelModeracion {
 
   reportes = signal<ReporteModeracion[] | null>(null);
   error = signal<string | null>(null);
+  cargando = signal(false);
+  private peticion?: Subscription;
 
   readonly tipos = REPORT_TYPE_LABEL;
   readonly acciones = ACCION_LABEL;
@@ -31,12 +34,19 @@ export class PanelModeracion {
     });
   }
 
-  cargar(estado: EstadoReporte = this.estadoActual()) {
-    this.reportes.set(null);
+    cargar(estado: EstadoReporte = this.estadoActual()) {
+    this.peticion?.unsubscribe();
+    this.cargando.set(true);
     this.error.set(null);
-    this.moderacion.getReportes(estado).subscribe({
-      next: (lista) => this.reportes.set(lista),
-      error: (err) => this.error.set(err.error?.message ?? 'No se han podido cargar los reportes')
+    this.peticion = this.moderacion.getReportes(estado).subscribe({
+      next: (lista) => {
+        this.reportes.set(lista);
+        this.cargando.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'No se han podido cargar los reportes');
+        this.cargando.set(false);
+      }
     });
   }
 }

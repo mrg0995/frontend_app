@@ -17,11 +17,11 @@
   } @else if (reportes() === null) {
     <p class="card muted">Cargando reportes…</p>
   } @else if (reportes()!.length === 0) {
-    <p class="card muted">
+    <p class="card muted" [class.cargando]="cargando()">
       {{ estadoActual() === 'pendiente' ? 'No hay reportes pendientes.' : 'Todavía no hay reportes resueltos.' }}
     </p>
   } @else {
-    <ul class="lista">
+    <ul class="lista" [class.cargando]="cargando()" [attr.aria-busy]="cargando()">
       @for (r of reportes(); track r.id) {
         <li>
           <a class="card reporte" [routerLink]="['/moderacion/reportes', r.id]">

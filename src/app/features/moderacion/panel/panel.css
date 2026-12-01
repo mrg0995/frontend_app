@@ -1,6 +1,7 @@
 .moderacion {
   max-width: 900px;
   margin: 0 auto;
+  min-height: 60vh;
 }
 
 .cabecera {
@@ -37,6 +38,7 @@
   margin: 0;
   display: grid;
   gap: 0.75rem;
+  transition: opacity 0.15s ease;
 }
 
 .reporte {
@@ -73,4 +75,32 @@
 .decision {
   color: var(--color-primary);
   font-weight: 600;
+}
+
+.cargando {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.lista li {
+  animation: aparecer 0.2s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista,
+  .lista li {
+    transition: none;
+    animation: none;
+  }
 }

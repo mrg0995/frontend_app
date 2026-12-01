@@ -1,0 +1,140 @@
+.moderacion {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tipo,
+.estado,
+.bloqueado {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius);
+}
+
+.tipo {
+  color: var(--color-primary);
+  background: var(--color-accent-soft);
+}
+
+.estado {
+  color: var(--color-primary);
+  border: 1px solid var(--color-accent);
+}
+
+.estado.resuelto {
+  color: var(--color-muted);
+  border-color: var(--color-border);
+}
+
+.bloqueado {
+  color: #fff;
+  background: var(--color-error);
+}
+
+.bloque {
+  margin-bottom: 1rem;
+}
+
+.bloque h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.articulo {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.articulo img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.mensajes {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.mensajes li {
+  padding: 0.5rem 0.75rem;
+  background: var(--color-hover);
+  border-radius: var(--radius);
+}
+
+.mensajes p {
+  margin: 0.2rem 0 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+  margin: 1rem 0 0;
+}
+
+dt {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.motivo {
+  font-style: italic;
+}
+
+.aviso {
+  padding: 0.6rem 0.8rem;
+  background: var(--color-accent-soft);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.exito {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.acciones {
+  border: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.acciones legend {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.acciones label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  cursor: pointer;
+}
