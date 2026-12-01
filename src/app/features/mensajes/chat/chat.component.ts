@@ -6,11 +6,12 @@ import { HttpClient } from '@angular/common/http';
 import { SocketService } from '../../../core/socket.service';
 import { AuthService } from '../../../core/auth.service';
 import { Conversacion, Mensaje } from './chat.models';
+import { Reportar } from '../../../shared/reportar/reportar';
 
 @Component({
     selector: 'app-chat',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule],
+    imports: [CommonModule, ReactiveFormsModule, Reportar],
     templateUrl: './chat.component.html',
     styleUrl: './chat.component.css',
 })

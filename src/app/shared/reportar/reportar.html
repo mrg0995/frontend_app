@@ -1,0 +1,50 @@
+@if (auth.isLogged()) {
+  <button type="button" class="btn btn-outline reportar" [class.btn-sm]="!grande()" [disabled]="enviado()" (click)="abrir()">
+    {{ enviado() ? 'Reportado' : 'Reportar' }}
+  </button>
+
+  <dialog #dialogo class="ventana" aria-labelledby="titulo-reportar">
+    @if (enviado() && !error()) {
+      <!-- Reporte guardado -->
+      <h2 id="titulo-reportar">Gracias por avisar</h2>
+      <p>Un moderador revisará tu reporte lo antes posible.</p>
+      <div class="botones">
+        <button type="button" class="btn btn-primary btn-sm" (click)="cerrar()">Cerrar</button>
+      </div>
+    } @else if (enviado()) {
+      <!-- 409: ya estaba reportado -->
+      <h2 id="titulo-reportar">Ya lo habías reportado</h2>
+      <p>Un moderador lo está revisando.</p>
+      <div class="botones">
+        <button type="button" class="btn btn-primary btn-sm" (click)="cerrar()">Cerrar</button>
+      </div>
+    } @else {
+      <form novalidate (submit)="$event.preventDefault(); enviar()">
+        <h2 id="titulo-reportar">Reportar {{ que() }}</h2>
+        <p class="small muted">Cuéntanos qué pasa. Un moderador lo revisará.</p>
+
+        <label for="motivo-reportar">Motivo</label>
+        <textarea
+          id="motivo-reportar"
+          rows="4"
+          [maxLength]="max"
+          [value]="motivo()"
+          (input)="escribir($event)"
+          [class.invalido]="error()"
+          [placeholder]="ejemplo()"
+        ></textarea>
+        <div class="pie-campo">
+          <span class="error-campo" role="alert">{{ error() }}</span>
+          <span class="small muted">{{ motivo().length }}/{{ max }}</span>
+        </div>
+
+        <div class="botones">
+          <button type="button" class="btn btn-outline btn-sm" (click)="cerrar()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm" [disabled]="enviando()">
+            {{ enviando() ? 'Enviando…' : 'Enviar reporte' }}
+          </button>
+        </div>
+      </form>
+    }
+  </dialog>
+}
