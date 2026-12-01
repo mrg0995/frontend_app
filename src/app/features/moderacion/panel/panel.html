@@ -1,0 +1,43 @@
+<section class="moderacion">
+  <div class="cabecera">
+    <h1>Moderación</h1>
+    <a routerLink="/moderacion/historial" class="btn btn-outline btn-sm">Historial de reportes</a>
+  </div>
+
+  <nav class="pestanas" aria-label="Estado de los reportes">
+    <a routerLink="/moderacion" [class.activa]="estadoActual() === 'pendiente'">Pendientes</a>
+    <a routerLink="/moderacion" [queryParams]="{ estado: 'resuelto' }" [class.activa]="estadoActual() === 'resuelto'">Resueltos</a>
+  </nav>
+
+  @if (error()) {
+    <div class="alert" role="alert">
+      {{ error() }}
+      <button type="button" class="btn btn-outline btn-sm" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else if (reportes() === null) {
+    <p class="card muted">Cargando reportes…</p>
+  } @else if (reportes()!.length === 0) {
+    <p class="card muted">
+      {{ estadoActual() === 'pendiente' ? 'No hay reportes pendientes.' : 'Todavía no hay reportes resueltos.' }}
+    </p>
+  } @else {
+    <ul class="lista">
+      @for (r of reportes(); track r.id) {
+        <li>
+          <a class="card reporte" [routerLink]="['/moderacion/reportes', r.id]">
+            <span class="tipo">{{ tipos[r.tipo] }}</span>
+            <span class="destino">{{ describir(r) }}</span>
+            <span class="motivo">«{{ r.motivo }}»</span>
+            <small class="muted">
+              Reportado por {{ r.denunciante.nombre_usuario }} · {{ r.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}
+              @if (r.otros_pendientes > 0) { · <strong>{{ r.otros_pendientes }} reporte(s) más sobre lo mismo</strong> }
+            </small>
+            @if (r.accion) {
+              <small class="decision">{{ acciones[r.accion.accion] }} · {{ r.accion.moderador.nombre_usuario }}</small>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

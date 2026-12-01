@@ -37,3 +37,20 @@ export class ModeracionService {
     return this.http.get<DecisionHistorial[]>(`${API}/historial`);
   }
 }
+
+/**
+ * Describe en una línea qué se ha reportado (el tipo va aparte, en su etiqueta)
+ */
+export function describirDestino(reporte: Pick<ReporteModeracion, 'destino'>): string {
+  const { articulo, usuario, conversacion } = reporte.destino;
+  if (articulo) {
+    return `«${articulo.titulo}»`;
+  }
+  if (usuario) {
+    return usuario.nombre_usuario;
+  }
+  if (conversacion) {
+    return `«${conversacion.articulo.titulo}» (${conversacion.comprador.nombre_usuario} y ${conversacion.vendedor.nombre_usuario})`;
+  }
+  return '';
+}
