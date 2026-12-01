@@ -84,11 +84,67 @@ export const REPORT_TYPE_LABEL: Record<string, string> = {
     conversacion: 'Conversación'
 };
 
-export const DECISION_LABEL: Record<string, string> = {
-    mantener: 'Mantenido activo',
-    retirar: 'Artículo retirado',
-    bloquear: 'Usuario bloqueado'
+/** Acciones de moderación: el texto del botón o la etiqueta del historial */
+export const ACCION_LABEL: Record<AccionModeracion, string> = {
+    mantener: 'Mantener',
+    retirar: 'Retirar el artículo',
+    avisar_usuario: 'Avisar al usuario',
+    bloquear_usuario: 'Bloquear al usuario'
 };
+
+export type TipoReporte = 'articulo' | 'usuario' | 'conversacion';
+export type EstadoReporte = 'pendiente' | 'resuelto';
+export type AccionModeracion = 'mantener' | 'retirar' | 'avisar_usuario' | 'bloquear_usuario';
+
+/** Usuario resumido (id y nombre) que aparece dentro de los reportes */
+export interface UsuarioResumen {
+  id: number;
+  nombre_usuario: string;
+}
+
+/** Lo reportado: solo viene una de las tres claves, según el tipo */
+export interface DestinoReporte {
+  articulo?: { id: number; titulo: string; estado: EstadoArticulo; foto_portada: string | null };
+  usuario?: { id: number; nombre_usuario: string; foto_url: string | null };
+  conversacion?: {
+    id: number;
+    articulo: { id: number; titulo: string };
+    comprador: UsuarioResumen;
+    vendedor: UsuarioResumen;
+  };
+}
+
+/** La decisión de un moderador sobre un reporte */
+export interface AccionReporte {
+  id: number;
+  accion: AccionModeracion;
+  comentario: string;
+  moderador: UsuarioResumen;
+  fecha_creacion: string;
+}
+
+/** Reporte con los datos del panel de moderación (docs/api.md, «Objeto reporte de moderación») */
+export interface ReporteModeracion {
+  id: number;
+  tipo: TipoReporte;
+  id_articulo: number | null;
+  id_usuario_reportado: number | null;
+  id_conversacion: number | null;
+  motivo: string;
+  estado: EstadoReporte;
+  fecha_creacion: string;
+  denunciante: UsuarioResumen;
+  destino: DestinoReporte;
+  afectado: UsuarioResumen & { bloqueado: boolean };
+  otros_pendientes: number;
+  accion: AccionReporte | null;
+  mensajes?: Mensaje[];
+}
+
+export interface DecisionHistorial extends AccionReporte {
+  reporte: Pick<ReporteModeracion, 'id' | 'tipo' | 'motivo' | 'destino' | 'afectado'>;
+}
+
 export interface Mensaje {
   id: number;
   id_conversacion: number;
