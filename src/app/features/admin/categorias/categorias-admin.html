@@ -1,0 +1,36 @@
+<a routerLink="/admin">← Panel de administración</a>
+<h2>Categorías</h2>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (ok()) {
+  <p class="pendiente">{{ ok() }}</p>
+}
+
+<form (submit)="$event.preventDefault(); crear(nueva.value, nueva)">
+  <input #nueva type="text" placeholder="Nueva categoría" aria-label="Nombre de la nueva categoría" />
+  <button type="submit" class="btn btn-accent">Crear</button>
+</form>
+
+@if (lista() === null) {
+  <p class="pendiente">Cargando…</p>
+} @else if (lista()!.length === 0) {
+  <p class="pendiente">Todavía no hay categorías.</p>
+} @else {
+  <ul>
+    @for (c of lista(); track c.id) {
+      <li>
+        @if (editandoId() === c.id) {
+          <input #edit type="text" [value]="c.nombre" [attr.aria-label]="'Editar ' + c.nombre" />
+          <button type="button" class="btn btn-accent" (click)="guardar(c, edit.value)">Guardar</button>
+          <button type="button" class="btn btn-outline" (click)="cancelar()">Cancelar</button>
+        } @else {
+          <span>{{ c.nombre }}</span>
+          <button type="button" class="btn btn-outline" (click)="empezarEdicion(c)">Editar</button>
+          <button type="button" class="btn btn-outline" (click)="borrar(c)">Borrar</button>
+        }
+      </li>
+    }
+  </ul>
+}

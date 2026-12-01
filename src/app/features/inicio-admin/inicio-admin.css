@@ -1,0 +1,5 @@
+.accesos-admin { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+.acceso { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; text-decoration: none; color: var(--color-text); }
+.acceso:hover { background: var(--color-hover); }
+.acceso strong { color: var(--color-primary); }
+.acceso span { color: var(--color-muted); font-size: 0.9em; }
