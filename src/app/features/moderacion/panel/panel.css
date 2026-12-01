@@ -1,0 +1,106 @@
+.moderacion {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 60vh;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pestanas {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pestanas a {
+  padding: 0.5rem 1rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.pestanas a.activa {
+  color: var(--color-primary);
+  font-weight: 600;
+  border-bottom-color: var(--color-accent);
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  transition: opacity 0.15s ease;
+}
+
+.reporte {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.reporte:hover {
+  background: var(--color-hover);
+}
+
+.tipo {
+  justify-self: start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-accent-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius);
+}
+
+.destino {
+  font-weight: 600;
+}
+
+.motivo {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.decision {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.cargando {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.lista li {
+  animation: aparecer 0.2s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista,
+  .lista li {
+    transition: none;
+    animation: none;
+  }
+}
