@@ -7,6 +7,7 @@ import { AuthService } from '../../../core/auth.service';
 import { errMsg } from '../../../core/api.service';
 import { Articulo, CONDITION_LABEL, STATUS_LABEL } from '../../../core/models';
 import { Articulos } from '../articulos';
+import { Reportar } from '../../../shared/reportar/reportar';
 
 /**
  * Detalle de un artículo (/articulos/:id). Es público: no hace falta iniciar sesión.
@@ -17,7 +18,7 @@ import { Articulos } from '../articulos';
  */
 @Component({
     selector: 'app-detalle-articulo',
-    imports: [RouterLink],
+    imports: [RouterLink, Reportar],
     templateUrl: './detalle-articulo.html',
     styleUrl: './detalle-articulo.css'
 })
