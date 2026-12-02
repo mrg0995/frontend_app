@@ -9,7 +9,7 @@
 }
 
 <form (submit)="$event.preventDefault(); crear(nueva.value, nueva)">
-  <input #nueva type="text" placeholder="Nueva categoría" aria-label="Nombre de la nueva categoría" />
+  <input #nueva type="text" maxlength="80" placeholder="Nueva categoría" aria-label="Nombre de la nueva categoría" />
   <button type="submit" class="btn btn-accent">Crear</button>
 </form>
 
@@ -22,7 +22,7 @@
     @for (c of lista(); track c.id) {
       <li>
         @if (editandoId() === c.id) {
-          <input #edit type="text" [value]="c.nombre" [attr.aria-label]="'Editar ' + c.nombre" />
+          <input #edit type="text" maxlength="80" [value]="c.nombre" [attr.aria-label]="'Editar ' + c.nombre" />
           <button type="button" class="btn btn-accent" (click)="guardar(c, edit.value)">Guardar</button>
           <button type="button" class="btn btn-outline" (click)="cancelar()">Cancelar</button>
         } @else {
