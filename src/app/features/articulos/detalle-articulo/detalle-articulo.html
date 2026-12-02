@@ -75,6 +75,7 @@
           }
           <a class="btn btn-outline" routerLink="/mis-articulos">Mis artículos</a>
         } @else {
+          <app-boton-favorito [articulo]="a" [conTexto]="true" />
           <app-reportar tipo="articulo" [idDestino]="a.id" [grande]="true" />
         }
         @if (articulo() && !esMiArticulo()) {

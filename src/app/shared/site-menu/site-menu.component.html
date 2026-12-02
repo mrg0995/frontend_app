@@ -35,6 +35,7 @@
           </div>
           <a routerLink="/perfil">Mi perfil</a>
           <a routerLink="/mis-articulos">Mis artículos</a>
+          <a routerLink="/favoritos">Favoritos</a>
           @if (auth.isStaff()) {
             <a routerLink="/moderacion">Moderación</a>
           }
@@ -93,6 +94,7 @@
     @if (auth.isLogged()) {
       <a routerLink="/perfil">Mi perfil</a>
       <a routerLink="/mis-articulos">Mis artículos</a>
+      <a routerLink="/favoritos">Favoritos</a>
       <a routerLink="/mensajes">Mensajes <app-contador-mensajes /></a>
       <a routerLink="/notificaciones">Avisos
         @if (avisos.sinLeer() > 0) {

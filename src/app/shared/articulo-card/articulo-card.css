@@ -3,6 +3,7 @@
 }
 
 .tarjeta {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -117,4 +118,12 @@
 
 .acciones:empty {
   display: none;
+}
+
+/* Corazón de favoritos, arriba a la derecha de la foto */
+.en-foto {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
 }

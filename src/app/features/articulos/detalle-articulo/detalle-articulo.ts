@@ -8,6 +8,7 @@ import { errMsg } from '../../../core/api.service';
 import { Articulo, CONDITION_LABEL, STATUS_LABEL } from '../../../core/models';
 import { Articulos } from '../articulos';
 import { Reportar } from '../../../shared/reportar/reportar';
+import { BotonFavorito } from '../../../shared/boton-favorito/boton-favorito';
 
 /**
  * Detalle de un artículo (/articulos/:id). Es público: no hace falta iniciar sesión.
@@ -18,7 +19,7 @@ import { Reportar } from '../../../shared/reportar/reportar';
  */
 @Component({
     selector: 'app-detalle-articulo',
-    imports: [RouterLink, Reportar],
+    imports: [RouterLink, Reportar, BotonFavorito],
     templateUrl: './detalle-articulo.html',
     styleUrl: './detalle-articulo.css'
 })
