@@ -1,0 +1,60 @@
+.favorito {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-primary);
+  box-shadow: 0 1px 4px rgba(20, 33, 61, 0.18);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: transform 0.15s;
+}
+
+.favorito:hover {
+  transform: scale(1.08);
+}
+
+.favorito:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.favorito svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Guardado: corazón relleno */
+.favorito.marcado {
+  color: var(--color-error);
+}
+
+.favorito.marcado svg {
+  fill: currentColor;
+}
+
+/* Con texto, como un botón más (detalle del artículo) */
+.favorito.con-texto {
+  width: auto;
+  height: auto;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.favorito.con-texto:hover {
+  transform: none;
+  background: var(--color-hover);
+}
