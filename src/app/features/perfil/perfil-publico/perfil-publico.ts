@@ -4,10 +4,12 @@ import { Usuarios, Usuario } from '../usuarios';
 import { Busqueda } from '../../../core/busqueda';
 import { ArticuloTarjeta } from '../../../core/models';
 import { ArticuloCard } from '../../../shared/articulo-card/articulo-card';
+import { Reportar } from '../../../shared/reportar/reportar';
+import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-perfil-publico',
-  imports: [ArticuloCard],
+  imports: [ArticuloCard, Reportar],
   templateUrl: './perfil-publico.html',
   styleUrl: './perfil-publico.css'
 })
@@ -15,6 +17,7 @@ export class PerfilPublico implements OnInit {
   private route = inject(ActivatedRoute);
   private usuarios = inject(Usuarios);
   private busqueda = inject(Busqueda);
+  protected auth = inject(AuthService);
 
   usuario = signal<Usuario | null>(null);
 

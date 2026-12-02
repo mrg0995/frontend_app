@@ -32,6 +32,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/articulos/mis-articulos/mis-articulos').then(m => m.MisArticulos)
   },
+    {
+    path: 'favoritos',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/favoritos/favoritos').then(m => m.Favoritos)
+  },
   {
     path: 'busqueda',
     loadChildren: () => import('./features/busqueda/busqueda.routes').then(m => m.BUSQUEDA_ROUTES)

@@ -9,6 +9,11 @@
 
   <p>Ubicación: {{ u.ubicacion }}</p>
 
+  <!-- Reportar: no en tu propio perfil (sin sesión, el componente no se muestra) -->
+  @if (u.id !== auth.user()?.id) {
+    <app-reportar tipo="usuario" [idDestino]="u.id" />
+  }
+
   <h3>Valoraciones</h3>
   <p class="pendiente">Próximamente.</p>
 

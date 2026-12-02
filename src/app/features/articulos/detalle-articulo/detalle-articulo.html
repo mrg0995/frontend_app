@@ -75,8 +75,8 @@
           }
           <a class="btn btn-outline" routerLink="/mis-articulos">Mis artículos</a>
         } @else {
-          <!-- Reportar (sprint 4) todavía no hacen nada -->
-          <button type="button" class="btn btn-outline btn-sm reportar" disabled title="Disponible próximamente">Reportar</button>
+          <app-boton-favorito [articulo]="a" [conTexto]="true" />
+          <app-reportar tipo="articulo" [idDestino]="a.id" [grande]="true" />
         }
         @if (articulo() && !esMiArticulo()) {
             <button type="button" class="btn btn-accent" [disabled]="enviandoConversacion()" (click)="contactar()">

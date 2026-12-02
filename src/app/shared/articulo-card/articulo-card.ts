@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticuloTarjeta, CONDITION_LABEL, STATUS_LABEL } from '../../core/models';
+import { BotonFavorito } from '../boton-favorito/boton-favorito';
 
 /**
  * Tarjeta de un artículo para los listados: foto de portada, precio, título,
@@ -14,7 +15,7 @@ import { ArticuloTarjeta, CONDITION_LABEL, STATUS_LABEL } from '../../core/model
  */
 @Component({
   selector: 'app-articulo-card',
-  imports: [RouterLink],
+  imports: [RouterLink, BotonFavorito],
   templateUrl: './articulo-card.html',
   styleUrl: './articulo-card.css',
 })
