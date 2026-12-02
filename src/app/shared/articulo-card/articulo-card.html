@@ -1,4 +1,5 @@
 <article class="tarjeta">
+  <app-boton-favorito class="en-foto" [articulo]="articulo()" />
   <a class="enlace" [routerLink]="['/articulos', articulo().id]">
     <div class="foto">
       @if (articulo().foto_portada; as foto) {

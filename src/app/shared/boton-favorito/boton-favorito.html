@@ -1,0 +1,16 @@
+@if (visible()) {
+  <button
+    type="button" class="favorito" [class.marcado]="marcado()" [class.con-texto]="conTexto()" [disabled]="enviando()"
+    [attr.aria-pressed]="marcado()"
+    [attr.aria-label]="marcado() ? 'Quitar de favoritos' : 'Guardar en favoritos'"
+    [title]="marcado() ? 'Quitar de favoritos' : 'Guardar en favoritos'"
+    (click)="cambiar()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" />
+    </svg>
+    @if (conTexto()) {
+      <span>{{ marcado() ? 'Guardado' : 'Guardar' }}</span>
+    }
+  </button>
+}
