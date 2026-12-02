@@ -1,7 +1,8 @@
 .chat-layout {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 80px);
+    height: calc(100vh - 200px);
+    min-height: 420px;
     max-width: 800px;
     margin: 0 auto;
     border: 1px solid #e2e8f0;
@@ -9,7 +10,7 @@
     overflow: hidden;
     background: #ffffff;
   }
-  
+
   /* Cabecera */
   .chat-header {
     display: flex;
@@ -19,7 +20,45 @@
     border-bottom: 1px solid #e2e8f0;
     background: #f8fafc;
   }
-  
+
+  /* Volver a la bandeja, alineado con el chat */
+  .chat-arriba {
+    max-width: 800px;
+    margin: 0 auto 0.75rem;
+  }
+
+  .volver {
+    text-decoration: none;
+  }
+
+  .volver:hover {
+    text-decoration: underline;
+  }
+
+  /* Foto, título y precio llevan al artículo */
+  .articulo-enlace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .articulo-enlace:hover h2 {
+    text-decoration: underline;
+  }
+
+  .sin-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-hover);
+    color: var(--color-muted);
+    font-size: 0.7rem;
+  }
+
   .articulo-foto {
     width: 56px;
     height: 56px;
@@ -27,19 +66,19 @@
     border-radius: 8px;
     flex-shrink: 0;
   }
-  
+
   .chat-header-info {
     flex: 1;
     min-width: 0;
   }
-  
+
   .articulo-datos {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
   }
-  
+
   .articulo-datos h2 {
     margin: 0;
     font-size: 1rem;
@@ -47,18 +86,18 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  
+
   .articulo-precio {
     font-weight: 700;
     color: #0f172a;
   }
-  
+
   .otro-usuario {
     margin: 0.25rem 0 0;
     font-size: 0.875rem;
     color: #475569;
   }
-  
+
   /* Área de mensajes */
   .chat-mensajes {
     flex: 1;
@@ -69,54 +108,54 @@
     gap: 0.625rem;
     background: #f1f5f9;
   }
-  
+
   .mensaje-fila {
     display: flex;
     width: 100%;
   }
-  
+
   /* Los míos a la derecha */
   .mensaje-fila.mio {
     justify-content: flex-end;
   }
-  
+
   /* Los del otro a la izquierda */
   .mensaje-fila.otro {
     justify-content: flex-start;
   }
-  
+
   .mensaje-burbuja {
     max-width: 72%;
     padding: 0.6rem 0.85rem;
     border-radius: 12px;
     word-break: break-word;
   }
-  
+
   .mensaje-fila.mio .mensaje-burbuja {
-    background: #2563eb;
+    background: var(--color-primary);
     color: #ffffff;
     border-bottom-right-radius: 4px;
   }
-  
+
   .mensaje-fila.otro .mensaje-burbuja {
     background: #ffffff;
     color: #0f172a;
     border: 1px solid #e2e8f0;
     border-bottom-left-radius: 4px;
   }
-  
+
   .mensaje-texto {
     margin: 0 0 0.25rem;
     line-height: 1.4;
   }
-  
+
   .mensaje-hora {
     display: block;
     text-align: right;
     font-size: 0.72rem;
     opacity: 0.75;
   }
-  
+
   /* Errores y formulario */
   .chat-error-socket {
     padding: 0.5rem 1rem;
@@ -125,7 +164,7 @@
     font-size: 0.875rem;
     border-top: 1px solid #fecaca;
   }
-  
+
   .chat-form {
     display: flex;
     gap: 0.5rem;
@@ -133,7 +172,7 @@
     border-top: 1px solid #e2e8f0;
     background: #ffffff;
   }
-  
+
   .input-wrapper {
     flex: 1;
     display: flex;
@@ -143,7 +182,7 @@
     border-radius: 8px;
     padding: 0 0.75rem;
   }
-  
+
   .input-wrapper input {
     flex: 1;
     border: none;
@@ -151,39 +190,39 @@
     padding: 0.65rem 0;
     font-size: 0.95rem;
   }
-  
+
   .contador-caracteres {
     color: #64748b;
     font-size: 0.75rem;
   }
-  
-  .chat-form button {
-    padding: 0 1.15rem;
-    border: none;
-    border-radius: 8px;
-    background: #2563eb;
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
+
+  /* Campo de escribir a todo el ancho; el botón usa .btn .btn-primary */
+  .chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #cfd5dd;
+    border-radius: 999px;
+    font-size: 0.95rem;
   }
-  
-  .chat-form button:disabled {
-    background: #94a3b8;
-    cursor: not-allowed;
+
+  .chat-form input:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
   }
-  
+
   .form-validacion {
     padding: 0 1rem 0.5rem;
     color: #dc2626;
   }
-  
+
   .estado-info,
   .estado-error {
     text-align: center;
     margin: auto;
     color: #64748b;
   }
-  
+
   .estado-error {
     color: #dc2626;
   }
