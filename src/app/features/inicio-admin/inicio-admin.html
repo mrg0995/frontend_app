@@ -1,8 +1,21 @@
-<section class="inicio-admin">
-    <h2>Panel de administración</h2>
-    <p>Gestiona los usuarios y roles de la plataforma (Proximamente: Categorías y estadísticas).</p>
+<h1>Panel de administración</h1>
+<p>Elige qué quieres gestionar.</p>
 
-    <nav class="acciones-admin" aria-label="Secciones de administración">
-        <a routerLink="/admin/usuarios" class="btn btn-accent">Gestionar usuarios</a>
-    </nav>
-</section>
+<div class="accesos-admin">
+  <a class="acceso" routerLink="/admin/usuarios">
+    <strong>Usuarios</strong>
+    <span>Roles y bloqueos</span>
+  </a>
+  <a class="acceso" routerLink="/admin/categorias">
+    <strong>Categorías</strong>
+    <span>Crear, editar y borrar</span>
+  </a>
+  <div class="acceso pendiente-acceso" aria-disabled="true">
+    <strong>Estadísticas</strong>
+    <span>Próximamente</span>
+  </div>
+  <a class="acceso" routerLink="/moderacion">
+    <strong>Moderación</strong>
+    <span>Reportes y revisión (el admin también modera)</span>
+  </a>
+</div>
