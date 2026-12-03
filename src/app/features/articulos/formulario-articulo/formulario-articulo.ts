@@ -7,6 +7,7 @@ import { Articulo, Categoria, CONDITIONS, EstadoConservacion, Foto } from '../..
 import { errMsg } from '../../../core/api.service';
 import { Categorias } from '../../../core/categorias';
 import { Articulos, DatosArticulo, MAX_FOTOS } from '../articulos';
+import { PROVINCIAS, buscarProvincia } from '../../../core/provincias';
 
 /** Tipos de imagen admitidos y tamaño máximo, igual que en el back */
 const TIPOS_FOTO = ['image/jpeg', 'image/png', 'image/webp'];
@@ -42,6 +43,10 @@ export class FormularioArticulo implements OnInit, OnDestroy {
 
   protected readonly conservaciones = CONDITIONS;
   protected readonly maxFotos = MAX_FOTOS;
+  protected readonly provincias = PROVINCIAS;
+
+  /** En editar: ubicación guardada que no está en la lista de provincias (se ofrece como opción para no perderla) */
+  ubicacionFueraDeLista = signal('');
 
   /** Id del artículo si estamos editando; null si estamos creando */
   idArticulo = signal<number | null>(null);
@@ -94,13 +99,17 @@ export class FormularioArticulo implements OnInit, OnDestroy {
       next: a => {
         this.articulo.set(a);
         this.fotosSubidas.set(a.fotos);
+        // Si la ubicación está en la lista (aunque esté escrita distinto), se elige esa opción
+        const provincia = buscarProvincia(a.ubicacion);
+        const ubicacion = provincia ? provincia.nombre : (a.ubicacion ?? '');
+        this.ubicacionFueraDeLista.set(provincia ? '' : ubicacion);
         this.form.patchValue({
           titulo: a.titulo,
           descripcion: a.descripcion,
           precio: a.precio,
           id_categoria: a.categoria.id,
           estado_conservacion: a.estado_conservacion,
-          ubicacion: a.ubicacion ?? ''
+          ubicacion
         });
         this.cargando.set(false);
       },

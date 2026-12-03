@@ -194,3 +194,9 @@ app-reportar {
   margin: 2rem auto;
   text-align: center;
 }
+
+/* Mapa de la zona, debajo de los botones */
+app-mapa-ubicacion {
+  display: block;
+  margin-top: 1.5rem;
+}

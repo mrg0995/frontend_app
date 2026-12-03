@@ -86,7 +86,16 @@
 
         <div class="field">
           <label for="ubicacion">Ubicación <span class="muted small">(opcional)</span></label>
-          <input id="ubicacion" formControlName="ubicacion" placeholder="Si la dejas vacía, la de tu perfil" />
+          <select id="ubicacion" formControlName="ubicacion">
+            <option value="">La de tu perfil</option>
+            <!-- Ubicación antigua escrita a mano que no está en la lista: se mantiene para no perderla -->
+            @if (ubicacionFueraDeLista(); as u) {
+              <option [value]="u">{{ u }}</option>
+            }
+            @for (p of provincias; track p.nombre) {
+              <option [value]="p.nombre">{{ p.nombre }}</option>
+            }
+          </select>
         </div>
       </div>
 

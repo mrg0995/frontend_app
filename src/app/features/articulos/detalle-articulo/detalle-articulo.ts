@@ -9,6 +9,7 @@ import { Articulo, CONDITION_LABEL, STATUS_LABEL } from '../../../core/models';
 import { Articulos } from '../articulos';
 import { Reportar } from '../../../shared/reportar/reportar';
 import { BotonFavorito } from '../../../shared/boton-favorito/boton-favorito';
+import { MapaUbicacion } from '../../../shared/mapa-ubicacion/mapa-ubicacion';
 
 /**
  * Detalle de un artículo (/articulos/:id). Es público: no hace falta iniciar sesión.
@@ -19,7 +20,7 @@ import { BotonFavorito } from '../../../shared/boton-favorito/boton-favorito';
  */
 @Component({
     selector: 'app-detalle-articulo',
-    imports: [RouterLink, Reportar, BotonFavorito],
+    imports: [RouterLink, Reportar, BotonFavorito, MapaUbicacion],
     templateUrl: './detalle-articulo.html',
     styleUrl: './detalle-articulo.css'
 })

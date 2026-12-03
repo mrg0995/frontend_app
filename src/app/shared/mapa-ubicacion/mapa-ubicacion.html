@@ -1,0 +1,6 @@
+@if (provincia(); as p) {
+  <figure class="mapa-ubicacion">
+    <div #mapa class="mapa" role="img" [attr.aria-label]="'Mapa con la zona aproximada de ' + p.nombre"></div>
+    <figcaption class="small muted">Zona aproximada: {{ p.nombre }}. No se muestra la dirección exacta.</figcaption>
+  </figure>
+}
