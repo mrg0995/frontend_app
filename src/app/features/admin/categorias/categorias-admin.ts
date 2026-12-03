@@ -7,7 +7,8 @@ import { Categoria } from '../../../core/models';
 @Component({
   selector: 'app-categorias-admin',
   imports: [RouterLink],
-  templateUrl: './categorias-admin.html'
+  templateUrl: './categorias-admin.html',
+  styleUrl: './categorias-admin.css'
 })
 export class CategoriasAdmin implements OnInit {
   private categorias = inject(Categorias);

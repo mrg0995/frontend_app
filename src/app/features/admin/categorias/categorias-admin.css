@@ -1,0 +1,7 @@
+.lista-categorias { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fila .field { flex: 1; margin: 0; }
+.nombre { font-weight: 600; }
+.acciones { display: flex; gap: 8px; }
+.nueva { display: flex; align-items: flex-end; gap: 12px; margin-top: 16px; }
+.nueva .field { flex: 1; margin: 0; }

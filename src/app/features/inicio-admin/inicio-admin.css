@@ -3,3 +3,5 @@
 .acceso:hover { background: var(--color-hover); }
 .acceso strong { color: var(--color-primary); }
 .acceso span { color: var(--color-muted); font-size: 0.9em; }
+.pendiente-acceso { opacity: 0.6; cursor: default; }
+.pendiente-acceso:hover { background: #fff; }

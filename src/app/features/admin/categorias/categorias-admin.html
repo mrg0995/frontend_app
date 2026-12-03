@@ -1,5 +1,5 @@
 <a routerLink="/admin">← Panel de administración</a>
-<h2>Categorías</h2>
+<h1>Categorías</h1>
 
 @if (error()) {
   <p class="error" role="alert">{{ error() }}</p>
@@ -8,8 +8,11 @@
   <p class="pendiente">{{ ok() }}</p>
 }
 
-<form (submit)="$event.preventDefault(); crear(nueva.value, nueva)">
-  <input #nueva type="text" maxlength="80" placeholder="Nueva categoría" aria-label="Nombre de la nueva categoría" />
+<form class="card nueva" (submit)="$event.preventDefault(); crear(nueva.value, nueva)">
+  <div class="field">
+    <label for="nueva-categoria">Nueva categoría</label>
+    <input #nueva id="nueva-categoria" type="text" maxlength="80" placeholder="Nombre de la categoría" />
+  </div>
   <button type="submit" class="btn btn-accent">Crear</button>
 </form>
 
@@ -18,17 +21,23 @@
 } @else if (lista()!.length === 0) {
   <p class="pendiente">Todavía no hay categorías.</p>
 } @else {
-  <ul>
+  <ul class="lista-categorias">
     @for (c of lista(); track c.id) {
-      <li>
+      <li class="card fila">
         @if (editandoId() === c.id) {
-          <input #edit type="text" maxlength="80" [value]="c.nombre" [attr.aria-label]="'Editar ' + c.nombre" />
-          <button type="button" class="btn btn-accent" (click)="guardar(c, edit.value)">Guardar</button>
-          <button type="button" class="btn btn-outline" (click)="cancelar()">Cancelar</button>
+          <div class="field">
+            <input #edit type="text" maxlength="80" [value]="c.nombre" [attr.aria-label]="'Editar ' + c.nombre" />
+          </div>
+          <div class="acciones">
+            <button type="button" class="btn btn-accent" (click)="guardar(c, edit.value)">Guardar</button>
+            <button type="button" class="btn btn-outline" (click)="cancelar()">Cancelar</button>
+          </div>
         } @else {
-          <span>{{ c.nombre }}</span>
-          <button type="button" class="btn btn-outline" (click)="empezarEdicion(c)">Editar</button>
-          <button type="button" class="btn btn-outline" (click)="borrar(c)">Borrar</button>
+          <span class="nombre">{{ c.nombre }}</span>
+          <div class="acciones">
+            <button type="button" class="btn btn-outline" (click)="empezarEdicion(c)">Editar</button>
+            <button type="button" class="btn btn-outline" (click)="borrar(c)">Borrar</button>
+          </div>
         }
       </li>
     }
