@@ -55,4 +55,8 @@ export class Bandeja implements OnInit {
     // Sube arriba sin volver a pedir la bandeja
     this.conversaciones.set([actualizada, ...lista.filter((_, idx) => idx !== i)]);
   }
+
+  esMio(idEmisor: number): boolean {
+    return idEmisor === this.auth.getUsuarioActualId();
+  }
 }

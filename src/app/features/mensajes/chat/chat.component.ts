@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { SocketService } from '../../../core/socket.service';
@@ -11,7 +11,7 @@ import { Reportar } from '../../../shared/reportar/reportar';
 @Component({
     selector: 'app-chat',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule, Reportar],
+    imports: [CommonModule, ReactiveFormsModule, RouterLink, Reportar],
     templateUrl: './chat.component.html',
     styleUrl: './chat.component.css',
 })
