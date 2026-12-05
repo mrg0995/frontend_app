@@ -43,6 +43,12 @@ export class ContadorMensajes implements OnInit {
       });
     });
 
+    // Al abrir un chat, el back marca sus mensajes como leídos: se pide en cuanto termina
+    effect(() => {
+      if (this.mensajes.leidas() === 0) return;
+      untracked(() => this.recargar());
+    });
+
     // Al navegar (por ejemplo al abrir o salir de un chat) se vuelve a pedir
     this.router.events.subscribe(e => {
       if (e instanceof NavigationEnd) this.recargar();

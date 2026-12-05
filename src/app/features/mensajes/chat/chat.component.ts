@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { SocketService } from '../../../core/socket.service';
+import { MensajesService } from '../mensajes.service';
 import { AuthService } from '../../../core/auth.service';
 import { Conversacion, Mensaje } from './chat.models';
 import { Reportar } from '../../../shared/reportar/reportar';
@@ -21,6 +22,7 @@ export class ChatComponent {
     private readonly http = inject(HttpClient);
     private readonly socketService = inject(SocketService);
     private readonly authService = inject(AuthService);
+    private readonly mensajesService = inject(MensajesService);
 
     @ViewChild('contenedorMensajes') contenedorMensajes?: ElementRef<HTMLDivElement>;
 
@@ -95,7 +97,8 @@ export class ChatComponent {
 
     private marcarLeida(id: string): void {
         this.http.patch(`/api/conversaciones/${id}/leida`, {}).subscribe({
-            error: (err) => console.error(err),
+            next: () => this.mensajesService.avisarLeidas(),
+            error: () => {},
         });
     }
 
