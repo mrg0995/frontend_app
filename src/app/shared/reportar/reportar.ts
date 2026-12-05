@@ -2,7 +2,8 @@ import { Component, ElementRef, computed, inject, input, signal, viewChild } fro
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../core/auth.service';
 import { errMsg } from '../../core/api.service';
-import { MAX_MOTIVO, ReportesService, TipoReporte } from '../../core/reportes.service';
+import { MAX_MOTIVO, ReportesService } from '../../core/reportes.service';
+import { TipoReporte } from '../../core/models';
 
 /** Qué se reporta, para los textos de la ventana */
 const NOMBRE: Record<TipoReporte, string> = {
