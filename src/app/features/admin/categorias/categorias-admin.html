@@ -5,7 +5,7 @@
   <p class="error" role="alert">{{ error() }}</p>
 }
 @if (ok()) {
-  <p class="pendiente">{{ ok() }}</p>
+  <p class="alert alert-exito" role="status">{{ ok() }}</p>
 }
 
 <form class="card nueva" (submit)="$event.preventDefault(); crear(nueva.value, nueva)">

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { InicioAdmin } from './inicio-admin';
 
 describe('InicioAdmin', () => {
@@ -8,6 +9,7 @@ describe('InicioAdmin', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [InicioAdmin],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(InicioAdmin);

@@ -1,17 +1,11 @@
 /* Estilos comunes de todas las páginas · paleta rejoya: navy, blanco y dorado (regla 60-30-10) */
 :root {
-  --color-primary: #14213d;
-  /* navy: botones, enlaces y textos destacados (30 %) */
-  --color-primary-dark: #0b1426;
-  /* navy más oscuro: hover de los botones */
-  --color-accent: #c9a227;
-  /* dorado: logo, botón «+ Vender» y foco (10 %) */
-  --color-accent-dark: #b38f1f;
-  /* dorado más oscuro: hover del botón dorado */
-  --color-accent-soft: #fbf5e3;
-  /* dorado muy claro: fondo del icono de usuario */
-  --color-background: #f6f7f9;
-  /* fondo de la página (60 %, con el blanco de las tarjetas) */
+  --color-primary: #14213d; /* navy: botones, enlaces y textos destacados (30 %) */
+  --color-primary-dark: #0b1426; /* navy más oscuro: hover de los botones */
+  --color-accent: #c9a227; /* dorado: logo, botón «+ Vender» y foco (10 %) */
+  --color-accent-dark: #b38f1f; /* dorado más oscuro: hover del botón dorado */
+  --color-accent-soft: #fbf5e3; /* dorado muy claro: fondo del icono de usuario */
+  --color-background: #f6f7f9; /* fondo de la página (60 %, con el blanco de las tarjetas) */
   --color-text: #292d2b;
   --color-muted: #5f6b7a;
   --color-border: #e3e6eb;
