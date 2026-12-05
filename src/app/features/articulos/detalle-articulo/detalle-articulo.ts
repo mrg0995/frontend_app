@@ -57,6 +57,7 @@ export class DetalleArticulo implements OnInit {
         }
 
         if (this.enviandoConversacion()) return;
+        this.errorContactar.set('');
         this.enviandoConversacion.set(true);
 
         // 2. POST /api/conversaciones y navegar a /mensajes/:id
@@ -71,7 +72,7 @@ export class DetalleArticulo implements OnInit {
                 },
                 error: (err) => {
                     this.enviandoConversacion.set(false);
-                    console.error('Error al iniciar conversación:', err);
+                    this.errorContactar.set(errMsg(err));
                 },
             });
     }
@@ -79,6 +80,7 @@ export class DetalleArticulo implements OnInit {
     articulo = signal<Articulo | null>(null);
     cargando = signal(true);
     error = signal('');
+    errorContactar = signal('');
 
     /** Posición de la foto que se ve en grande */
     fotoActual = signal(0);

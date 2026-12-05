@@ -1,23 +1,68 @@
-# Proyecto Final - Segunda Mano (Frontend)
+# rejoya · frontend
 
-Angular 22. Layout del Sprint 1 y páginas de los compañeros.
+Web de **rejoya**, una plataforma de compraventa de joyas de segunda mano entre particulares. Proyecto final del Máster de Formación Permanente en Full Stack Developer (UNIR).
 
-## Ejecutar en local
+Hecha con Angular 22. Necesita la API del repositorio [backend_app](https://github.com/mrg0995/backend_app) arrancada.
 
-1. `pnpm install`
-2. Arrancar el backend con MySQL siguiendo su README.
-3. `pnpm start` (Angular en `http://localhost:4200`, con proxy para `/api` y `/uploads`).
+## Qué se puede hacer
 
-## Organización
+- **Sin cuenta:** ver la portada, buscar joyas con filtros (texto, categoría, precio, estado, ubicación) y orden, ver el detalle de un artículo con su mapa aproximado y el perfil público del vendedor.
+- **Usuario:**
+  - registrarse, iniciar sesión y editar su perfil con foto;
+  - publicar joyas con hasta 5 fotos, editarlas, marcarlas como vendidas y borrarlas (Mis artículos);
+  - escribir al vendedor y chatear en tiempo real (Mensajes);
+  - recibir avisos en tiempo real (Avisos);
+  - guardar favoritos;
+  - reportar un artículo, un usuario o una conversación.
+- **Moderador:** revisar los reportes pendientes, decidir (mantener, retirar el artículo, avisar o bloquear al usuario) y consultar el historial.
+- **Administrador:** todo lo del moderador, y además gestionar usuarios (roles, bloqueo y baja) y categorías.
 
-- `src/app/app.routes.ts`: rutas generales (no editar después de integrar el layout).
-- `src/app/features/<modulo>/<modulo>.routes.ts`: cada equipo trabaja en las rutas de su módulo.
-- `src/app/shared/`: cabecera, menú y componentes compartidos.
-- `src/styles.css`: variables de color, tipografía y clases comunes.
-- `src/app/core/auth.service.ts`: servicio de autenticación del proyecto.
+## Requisitos
 
-Las pantallas con el texto “Apartado pendiente de desarrollar por el equipo” son rutas de ejemplo, no funcionalidades implementadas. Consultar `docs/api.md` en el backend para el contrato de los endpoints.
+- Node.js 22.9 o superior
+- pnpm
+- La API de [backend_app](https://github.com/mrg0995/backend_app) instalada y arrancada en `http://localhost:3000` (su README explica cómo, con los datos de prueba)
+
+## Cómo arrancarlo
+
+1. Instala las dependencias:
+   ```bash
+   pnpm install
+   ```
+2. Arranca la web:
+   ```bash
+   pnpm start
+   ```
+3. Abre http://localhost:4200
+
+`pnpm start` usa `proxy.conf.json` para enviar `/api` y `/uploads` a la API en el puerto 3000.
+
+Para entrar, usa los usuarios de prueba del README del backend (por ejemplo `usuario@test.com`, `moderador@test.com` o `admin@test.com`, todos con la contraseña `12345678`).
+
+## Estructura
+
+```
+src/app/
+  core/          servicios comunes (sesión, socket, categorías, favoritos, reportes), modelos y guards
+  features/      una carpeta por apartado: inicio, busqueda, articulos, perfil, mensajes,
+                 notificaciones, favoritos, moderacion, admin, auth, ayuda y legal
+  shared/        cabecera, menú, tarjeta de artículo, botón de favorito, reportar y mapa
+src/styles.css   paleta de colores (navy, blanco y dorado) y clases comunes
+```
+
+Cada apartado tiene sus rutas y se carga solo cuando se visita.
 
 ## Pruebas
 
-`pnpm test` para las pruebas unitarias, y `pnpm build` para comprobar la compilación. Son pasos pendientes de ejecutar al instalar las dependencias.
+- `pnpm test`: pruebas unitarias
+- `pnpm build`: comprueba que la aplicación compila
+
+## Equipo
+
+Javier Núñez García-Bueno, Mariel Godoy Pinpin, Mario Ramírez Gallego, Pamela Olate Lopez y Adel Toutouh El Bouchti.
+
+## Mejoras futuras
+
+- **Valoraciones** entre comprador y vendedor.
+- **Despliegue** en un servidor.
+- **Búsqueda por ubicación** con el mismo desplegable de provincias que el formulario del artículo.

@@ -1,9 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-/** Qué se puede reportar (docs/api.md, «Reportes») */
-export type TipoReporte = 'articulo' | 'usuario' | 'conversacion';
+import { TipoReporte } from './models';
 
 /** Reporte tal como lo devuelve el back */
 export interface Reporte {

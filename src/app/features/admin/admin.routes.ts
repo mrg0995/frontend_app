@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { InicioAdmin } from '../inicio-admin/inicio-admin';
+import { InicioAdmin } from './inicio/inicio-admin';
 
 export const ADMIN_ROUTES: Routes = [
   { path: '', component: InicioAdmin },
