@@ -15,7 +15,7 @@ Hecha con Angular 22. Necesita la API del repositorio [backend_app](https://gith
   - guardar favoritos;
   - reportar un artículo, un usuario o una conversación.
 - **Moderador:** revisar los reportes pendientes, decidir (mantener, retirar el artículo, avisar o bloquear al usuario) y consultar el historial.
-- **Administrador:** todo lo del moderador, y además gestionar usuarios (roles, bloqueo y baja) y categorías.
+- **Administrador:** todo lo del moderador, y además gestionar usuarios (roles, bloqueo y baja) y categorías, y ver las estadísticas.
 
 ## Requisitos
 

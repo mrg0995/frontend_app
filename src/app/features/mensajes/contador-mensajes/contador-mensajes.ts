@@ -3,6 +3,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { MensajesService } from '../mensajes.service';
 import { SocketService } from '../../../core/socket.service';
 import { AuthService } from '../../../core/auth.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-contador-mensajes',
@@ -53,7 +54,7 @@ export class ContadorMensajes implements OnInit {
     });
 
     // Al navegar (por ejemplo al abrir o salir de un chat) se vuelve a pedir
-    this.router.events.subscribe(e => {
+    this.router.events.pipe(takeUntilDestroyed()).subscribe(e => {
       if (e instanceof NavigationEnd) this.recargar();
     });
   }
@@ -63,6 +64,10 @@ export class ContadorMensajes implements OnInit {
   }
 
   private recargar() {
-    this.mensajes.getSinLeer().subscribe(n => this.total.set(n));
+    if (!this.auth.isLogged()) return;
+    this.mensajes.getSinLeer().subscribe({
+      next: n => this.total.set(n),
+      error: () => {}
+    });
   }
 }
