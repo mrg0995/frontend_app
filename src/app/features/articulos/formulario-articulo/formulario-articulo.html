@@ -9,6 +9,10 @@
       <div class="alert" role="alert">{{ error() }}</div>
     }
 
+    <!-- Editar un artículo que no se ha podido cargar (no existe o no es tuyo): no se enseña el formulario -->
+    @if (idArticulo() && !articulo()) {
+      <a routerLink="/mis-articulos" class="btn btn-outline">Volver a Mis artículos</a>
+    } @else {
     <form [formGroup]="form" (ngSubmit)="guardar(false)" novalidate>
       <!-- Fotos -->
       <div class="field">
@@ -110,5 +114,6 @@
         }
       </div>
     </form>
+    }
   }
 </section>
