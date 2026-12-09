@@ -6,20 +6,23 @@ import { AuthService } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-contador-mensajes',
-  template: `
+    template: `
     @if (total() > 0) {
-      <span class="contador-mensajes">{{ total() }}</span>
+      <span class="contador-mensajes">{{ total() > 99 ? '99+' : total() }}</span>
     }
   `,
   styles: `
+    /* Igual que el contador de Avisos */
     .contador-mensajes {
-      background: var(--color-primary);
-      color: #fff;
+      display: inline-block;
+      min-width: 1rem;
+      padding: 0 0.2rem;
       border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 0.7rem;
-      font-weight: bold;
-      margin-left: 4px;
+      background: var(--color-error);
+      color: #fff;
+      font-size: 0.65rem;
+      line-height: 1.1rem;
+      text-align: center;
     }
   `
 })
@@ -41,6 +44,12 @@ export class ContadorMensajes implements OnInit {
           this.recargar();
         }
       });
+    });
+
+    // Al abrir un chat, el back marca sus mensajes como leídos: se pide en cuanto termina
+    effect(() => {
+      if (this.mensajes.leidas() === 0) return;
+      untracked(() => this.recargar());
     });
 
     // Al navegar (por ejemplo al abrir o salir de un chat) se vuelve a pedir

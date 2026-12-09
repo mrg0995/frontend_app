@@ -2,11 +2,13 @@
 <nav class="menu" aria-label="Menú principal">
   @if (auth.isLogged()) {
     <a routerLink="/mensajes" routerLinkActive="activo" class="icono-link" title="Mensajes">
-      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-        <path d="M4 5h16v11H8l-4 4z" />
-      </svg>
+      <span class="icono-con-contador">
+        <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M4 5h16v11H8l-4 4z" />
+        </svg>
+        <app-contador-mensajes class="sobre-icono" />
+      </span>
       <span>Mensajes</span>
-      <app-contador-mensajes/>
     </a>
     <app-campana-notificaciones />
 
