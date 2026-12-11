@@ -1,0 +1,9 @@
+.vacio {
+  max-width: 520px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.vacio h2 {
+  margin-top: 0;
+}

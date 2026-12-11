@@ -1,0 +1,31 @@
+<section class="moderacion">
+  <a routerLink="/moderacion" class="volver">← Volver a los reportes</a>
+  <h1>Historial de reportes</h1>
+
+  @if (error()) {
+    <div class="alert" role="alert">
+      {{ error() }}
+      <button type="button" class="btn btn-outline btn-sm" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else if (decisiones() === null) {
+    <p class="card muted">Cargando el historial…</p>
+  } @else if (decisiones()!.length === 0) {
+    <p class="card muted">Todavía no se ha tomado ninguna decisión.</p>
+  } @else {
+    <ul class="lista">
+      @for (d of decisiones(); track d.id) {
+        <li class="card decision">
+          <div class="arriba">
+            <span class="accion">{{ acciones[d.accion] }}</span>
+            <small class="muted">{{ d.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }} · {{ d.moderador.nombre_usuario }}</small>
+          </div>
+          <a [routerLink]="['/moderacion/reportes', d.reporte.id]" class="destino">
+            {{ tipos[d.reporte.tipo] }} · {{ describir(d.reporte) }}
+          </a>
+          <small class="muted">Afectado: {{ d.reporte.afectado.nombre_usuario }} · Motivo: «{{ d.reporte.motivo }}»</small>
+          <p class="comentario">{{ d.comentario }}</p>
+        </li>
+      }
+    </ul>
+  }
+</section>

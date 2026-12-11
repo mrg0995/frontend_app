@@ -1,0 +1,147 @@
+<section class="admin-usuarios">
+  <h1>Administración de usuarios</h1>
+
+  <div class="filtros">
+    <input
+      type="text"
+      placeholder="Buscar por nombre o email..."
+      [ngModel]="q()"
+      (ngModelChange)="q.set($event)"
+      (keyup.enter)="buscar()"
+    />
+
+    <select
+      aria-label="Filtrar por rol"
+      [ngModel]="rolFiltro()"
+      (ngModelChange)="rolFiltro.set($event); buscar()"
+    >
+      <option value="">Todos los roles</option>
+      @for (r of roles; track r) {
+        <option [value]="r">{{ r }}</option>
+      }
+    </select>
+
+    <select
+      aria-label="Filtrar por bloqueo"
+      [ngModel]="bloqueadoFiltro()"
+      (ngModelChange)="bloqueadoFiltro.set($event); buscar()"
+    >
+      <option value="">Todos (bloqueo)</option>
+      <option value="false">No bloqueados</option>
+      <option value="true">Bloqueados</option>
+    </select>
+
+    <select
+      aria-label="Filtrar por eliminados"
+      [ngModel]="eliminadoFiltro()"
+      (ngModelChange)="eliminadoFiltro.set($event); buscar()"
+    >
+      <option value="">Activos (sin eliminar)</option>
+      <option value="true">Eliminados</option>
+    </select>
+
+    <button type="button" class="btn btn-accent" (click)="buscar()">Buscar</button>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="alert alert-error" role="alert">{{ mensajeError() }}</div>
+  }
+
+  @if (mensajeExito()) {
+    <div class="alert alert-exito" role="status">{{ mensajeExito() }}</div>
+  }
+
+  @if (cargando()) {
+    <p>Cargando usuarios...</p>
+  } @else {
+    <div class="tabla-wrapper">
+      <table class="tabla-usuarios">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of usuarios(); track u.id) {
+            <tr>
+              <td>{{ u.id }}</td>
+              <td>{{ u.nombre_usuario }}</td>
+              <td>{{ u.email }}</td>
+              <td>
+                <select
+                  aria-label="Rol de {{ u.nombre_usuario }}"
+                  [value]="u.rol"
+                  [disabled]="estaEliminado(u) || esMiUsuario(u)"
+                  (change)="onCambiarRol(u, $event)"
+                >
+                  @for (r of roles; track r) {
+                    <option [value]="r" [selected]="r === u.rol">{{ r }}</option>
+                  }
+                </select>
+              </td>
+              <td>
+                @if (estaEliminado(u)) {
+                  <span>Eliminado</span>
+                } @else if (estaBloqueado(u)) {
+                  <span>Bloqueado</span>
+                } @else {
+                  <span>Activo</span>
+                }
+              </td>
+              <td class="acciones">
+                <button
+                  type="button"
+                  class="btn"
+                  [disabled]="estaEliminado(u) || esMiUsuario(u)"
+                  (click)="onToggleBloqueo(u)"
+                >
+                  {{ estaBloqueado(u) ? 'Desbloquear' : 'Bloquear' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="btn"
+                  [disabled]="estaEliminado(u) || esMiUsuario(u)"
+                  (click)="onBorrarUsuario(u)"
+                >
+                  Borrar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6">No se encontraron usuarios con esos filtros.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginacion">
+      <button
+        type="button"
+        class="btn"
+        [disabled]="pagina() <= 1"
+        (click)="cambiarPagina(pagina() - 1)"
+      >
+        Anterior
+      </button>
+
+      <span>Página {{ pagina() }} de {{ totalPaginas() }} ({{ total() }} usuarios)</span>
+
+      <button
+        type="button"
+        class="btn"
+        [disabled]="pagina() >= totalPaginas()"
+        (click)="cambiarPagina(pagina() + 1)"
+      >
+        Siguiente
+      </button>
+    </div>
+  }
+</section>

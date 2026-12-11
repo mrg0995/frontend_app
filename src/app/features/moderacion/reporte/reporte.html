@@ -1,0 +1,120 @@
+<section class="moderacion">
+  <a routerLink="/moderacion" class="volver">← Volver a los reportes</a>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  } @else if (!reporte()) {
+    <p class="card muted">Cargando el reporte…</p>
+  } @else {
+    @let r = reporte()!;
+
+    <div class="cabecera">
+      <h1>Reporte #{{ r.id }}</h1>
+      <span class="tipo">{{ tipos[r.tipo] }}</span>
+      <span class="estado" [class.resuelto]="r.estado === 'resuelto'">{{ r.estado === 'pendiente' ? 'Pendiente' : 'Resuelto' }}</span>
+    </div>
+
+    <div class="card bloque">
+      <h2>Qué se ha reportado</h2>
+      @if (r.destino.articulo; as articulo) {
+        <div class="articulo">
+          @if (articulo.foto_portada) {
+            <img [src]="articulo.foto_portada" [alt]="articulo.titulo" />
+          }
+          <div>
+            <strong>{{ articulo.titulo }}</strong>
+            <p class="muted">Estado: {{ estados[articulo.estado] }}</p>
+          </div>
+        </div>
+      }
+      @if (r.destino.usuario; as usuario) {
+        <p>
+          El usuario <a [routerLink]="['/usuarios', usuario.id]"><strong>{{ usuario.nombre_usuario }}</strong></a>
+        </p>
+      }
+      @if (r.destino.conversacion; as conversacion) {
+        <p>
+          La conversación sobre <strong>«{{ conversacion.articulo.titulo }}»</strong> entre
+          {{ conversacion.comprador.nombre_usuario }} (comprador) y {{ conversacion.vendedor.nombre_usuario }} (vendedor).
+        </p>
+        <ul class="mensajes">
+          @for (m of r.mensajes ?? []; track m.id) {
+            <li>
+              <small class="muted">{{ autor(m.id_emisor) }} · {{ m.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</small>
+              <p>{{ m.texto }}</p>
+            </li>
+          } @empty {
+            <li class="muted">La conversación no tiene mensajes.</li>
+          }
+        </ul>
+      }
+
+      <dl>
+        <dt>Motivo</dt>
+        <dd class="motivo">«{{ r.motivo }}»</dd>
+        <dt>Reportado por</dt>
+        <dd>{{ r.denunciante.nombre_usuario }} · {{ r.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</dd>
+        <dt>Afectado</dt>
+        <dd>
+          {{ r.afectado.nombre_usuario }}
+          @if (r.afectado.bloqueado) { <span class="bloqueado">Bloqueado</span> }
+        </dd>
+      </dl>
+      @if (r.otros_pendientes > 0) {
+        <p class="aviso">Hay {{ r.otros_pendientes }} reporte(s) pendientes más sobre lo mismo. La decisión los resolverá todos.</p>
+      }
+    </div>
+
+    @if (r.accion; as decision) {
+      <div class="card bloque">
+        <h2>Decisión</h2>
+        @if (resueltos(); as n) {
+          <p class="exito">Decisión guardada. Se han resuelto {{ n }} reporte(s).</p>
+        }
+        <p><strong>{{ etiquetas[decision.accion] }}</strong></p>
+        <p>{{ decision.comentario }}</p>
+        <small class="muted">{{ decision.moderador.nombre_usuario }} · {{ decision.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }}</small>
+      </div>
+    } @else if (noPuedoDecidir()) {
+      <p class="card muted">No puedes decidir sobre este reporte: lo has hecho tú o te afecta a ti. Tiene que resolverlo otro moderador.</p>
+    } @else {
+      <form class="card bloque" [formGroup]="form" (ngSubmit)="decidir()">
+        <h2>Decidir</h2>
+
+        <fieldset class="acciones">
+          <legend>Acción</legend>
+          @for (a of acciones(); track a) {
+            <label>
+              <input type="radio" formControlName="accion" [value]="a" />
+              {{ etiquetas[a] }}
+            </label>
+          }
+        </fieldset>
+        @if (form.controls.accion.touched && form.controls.accion.invalid) {
+          <p class="error">Elige una acción.</p>
+        }
+        @if (form.controls.accion.value === 'bloquear_usuario') {
+          <p class="aviso">Se bloqueará a {{ r.afectado.nombre_usuario }}: no podrá entrar y se retirarán todos sus artículos publicados.</p>
+        }
+
+        <div class="field">
+          <label for="comentario">Comentario (se guarda en el historial y le llega al afectado)</label>
+          <textarea id="comentario" rows="4" formControlName="comentario" [maxlength]="maxComentario"
+            [class.invalid]="form.controls.comentario.touched && form.controls.comentario.invalid"></textarea>
+          <small class="muted">{{ form.controls.comentario.value.length }} / {{ maxComentario }}</small>
+          @if (form.controls.comentario.touched && form.controls.comentario.invalid) {
+            <p class="error">El comentario es obligatorio.</p>
+          }
+        </div>
+
+        @if (errorDecision()) {
+          <div class="alert" role="alert">{{ errorDecision() }}</div>
+        }
+
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando…' : 'Guardar decisión' }}
+        </button>
+      </form>
+    }
+  }
+</section>

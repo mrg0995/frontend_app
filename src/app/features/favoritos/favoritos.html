@@ -1,0 +1,21 @@
+<section>
+  <h1>Mis favoritos</h1>
+
+  @if (cargando()) {
+    <p class="muted">Cargando tus favoritos…</p>
+  } @else if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  } @else if (visibles().length === 0) {
+    <div class="card vacio">
+      <h2>Todavía no tienes favoritos</h2>
+      <p class="muted">Pulsa el corazón de un artículo para guardarlo aquí y encontrarlo después.</p>
+      <a routerLink="/busqueda" class="btn btn-accent">Buscar artículos</a>
+    </div>
+  } @else {
+    <div class="rejilla-articulos">
+      @for (a of visibles(); track a.id) {
+        <app-articulo-card [articulo]="a" />
+      }
+    </div>
+  }
+</section>

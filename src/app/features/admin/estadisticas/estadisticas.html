@@ -1,0 +1,75 @@
+<a routerLink="/admin" class="volver">← Volver a administración</a>
+<div class="cabecera-estadisticas">
+  <div>
+    <h1>Estadísticas</h1>
+    <p class="muted">Resumen de la actividad de Rejoya.</p>
+  </div>
+  <button class="btn btn-outline btn-sm" type="button" (click)="cargar()" [disabled]="cargando()">Actualizar</button>
+</div>
+
+@if (cargando()) {
+  <p class="muted" role="status">Cargando estadísticas…</p>
+} @else if (error()) {
+  <p class="alert" role="alert">{{ error() }}</p>
+  <button class="btn btn-outline" type="button" (click)="cargar()">Reintentar</button>
+} @else {
+  @if (datos(); as d) {
+    <section class="grupo" aria-labelledby="usuarios-titulo">
+      <h2 id="usuarios-titulo">Usuarios</h2>
+      <div class="tarjetas">
+        <div class="card dato"><span>Total de usuarios</span><strong>{{ d.usuarios.total }}</strong></div>
+        <div class="card dato"><span>Nuevos (últimos 30 días)</span><strong>{{ d.usuarios.nuevos_30_dias }}</strong></div>
+        <div class="card dato"><span>Bloqueados</span><strong>{{ d.usuarios.bloqueados }}</strong></div>
+      </div>
+    </section>
+
+    <section class="grupo" aria-labelledby="reportes-titulo">
+      <h2 id="reportes-titulo">Reportes y moderación</h2>
+      <div class="tarjetas">
+        <div class="card dato"><span>Reportes pendientes</span><strong>{{ d.reportes.pendiente }}</strong></div>
+        <div class="card dato"><span>Reportes resueltos</span><strong>{{ d.reportes.resuelto }}</strong></div>
+        <div class="card dato"><span>Acciones de mantener</span><strong>{{ d.acciones_moderacion.mantener }}</strong></div>
+        <div class="card dato"><span>Retiradas</span><strong>{{ d.acciones_moderacion.retirar }}</strong></div>
+        <div class="card dato"><span>Avisos a usuarios</span><strong>{{ d.acciones_moderacion.avisar_usuario }}</strong></div>
+        <div class="card dato"><span>Acciones de bloqueo</span><strong>{{ d.acciones_moderacion.bloquear_usuario }}</strong></div>
+      </div>
+    </section>
+
+    <div class="graficos">
+      <section class="card grafico" aria-labelledby="estados-titulo">
+        <h2 id="estados-titulo">Artículos por estado</h2>
+        @for (b of estados(); track b.nombre) {
+          <div class="fila-barra">
+            <div class="etiqueta"><span>{{ b.nombre }}</span><strong>{{ b.total }}</strong></div>
+            <div class="pista" aria-hidden="true"><div class="barra" [style.width.%]="ancho(b.total, estados())"></div></div>
+          </div>
+        }
+      </section>
+
+      <section class="card grafico" aria-labelledby="ventas-titulo">
+        <h2 id="ventas-titulo">Artículos vendidos por mes</h2>
+        @for (b of ventas(); track b.nombre) {
+          <div class="fila-barra">
+            <div class="etiqueta"><span>{{ b.nombre }}</span><strong>{{ b.total }}</strong></div>
+            <div class="pista" aria-hidden="true"><div class="barra dorada" [style.width.%]="ancho(b.total, ventas())"></div></div>
+          </div>
+        } @empty {
+          <p class="muted">Todavía no hay artículos vendidos.</p>
+        }
+        <p class="small muted nota">Mes aproximado según la última actualización de los artículos vendidos.</p>
+      </section>
+
+      <section class="card grafico" aria-labelledby="categorias-titulo">
+        <h2 id="categorias-titulo">Categorías con más artículos</h2>
+        @for (b of categorias(); track b.nombre) {
+          <div class="fila-barra">
+            <div class="etiqueta"><span>{{ b.nombre }}</span><strong>{{ b.total }}</strong></div>
+            <div class="pista" aria-hidden="true"><div class="barra" [style.width.%]="ancho(b.total, categorias())"></div></div>
+          </div>
+        } @empty {
+          <p class="muted">Todavía no hay artículos en las categorías.</p>
+        }
+      </section>
+    </div>
+  }
+}

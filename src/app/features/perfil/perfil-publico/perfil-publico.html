@@ -1,0 +1,32 @@
+@if (usuario(); as u) {
+  <h2>Perfil de {{ u.nombreUsuario }}</h2>
+
+  @if (u.foto) {
+    <img [src]="u.foto" alt="Foto de perfil" width="120" height="120" />
+  } @else {
+    <div class="sin-foto">Sin foto</div>
+  }
+
+  <p>Ubicación: {{ u.ubicacion }}</p>
+
+  <!-- Reportar: no en tu propio perfil (sin sesión, el componente no se muestra) -->
+  @if (u.id !== auth.user()?.id) {
+    <app-reportar tipo="usuario" [idDestino]="u.id" />
+  }
+
+  <h3>Valoraciones</h3>
+  <p class="pendiente">Próximamente.</p>
+
+  <h3>Artículos publicados</h3>
+  @if (articulos() === null) {
+    <p class="pendiente">Cargando…</p>
+  } @else if (articulos()!.length === 0) {
+    <p class="pendiente">Todavía no tiene artículos publicados.</p>
+  } @else {
+    <div class="rejilla-articulos">
+      @for (a of articulos(); track a.id) {
+        <app-articulo-card [articulo]="a" />
+      }
+    </div>
+  }
+}

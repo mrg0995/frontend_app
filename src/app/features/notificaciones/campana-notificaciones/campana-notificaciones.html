@@ -1,0 +1,39 @@
+<div class="avisos">
+  <button type="button" class="campana" (click)="cambiar($event)"
+    [class.activa]="abierto()" [attr.aria-expanded]="abierto()"
+    [attr.aria-label]="'Avisos, ' + avisos.sinLeer() + ' sin leer'" title="Avisos">
+    <span class="icono-campana">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" />
+        <path d="M10 20a2 2 0 0 0 4 0" />
+      </svg>
+      @if (avisos.sinLeer() > 0) {
+        <span class="contador">{{ avisos.sinLeer() > 99 ? '99+' : avisos.sinLeer() }}</span>
+      }
+    </span>
+    <span>Avisos</span>
+  </button>
+
+  @if (abierto()) {
+    <section class="panel" aria-label="Últimas notificaciones" (click)="$event.stopPropagation()">
+      <h2>Notificaciones</h2>
+      @if (avisos.error()) {
+        <p class="error" role="alert">{{ avisos.error() }}</p>
+        <button class="reintentar" type="button" (click)="avisos.cargar()">Reintentar</button>
+      }
+      @if (avisos.cargando() && !avisos.ultimas().length) {
+        <p class="muted">Cargando avisos…</p>
+      } @else if (!avisos.ultimas().length && !avisos.error()) {
+        <p class="muted">No tienes notificaciones.</p>
+      }
+      @for (n of avisos.ultimas(); track n.id) {
+        <button type="button" class="aviso" [class.sin-leer]="!n.leida"
+          [disabled]="avisos.guardando()" (click)="abrir(n)">
+          <span>{{ n.texto }}</span>
+          <small>{{ n.fecha_creacion | date:'dd/MM/yyyy HH:mm' }} @if (!n.leida) { · Sin leer }</small>
+        </button>
+      }
+      <a routerLink="/notificaciones" class="ver-todas" (click)="cerrar()">Ver todas</a>
+    </section>
+  }
+</div>
